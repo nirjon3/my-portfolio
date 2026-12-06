@@ -240,50 +240,118 @@ export default function Home() {
 
       <main>
         {/* Hero Section */}
-        <section className="pt-16 pb-20 md:pt-24 md:pb-28 px-6 max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-12 gap-12 items-center">
-            <div className="md:col-span-7 text-left">
-              <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-[#556B2F] mb-6">
-                <span className="w-6 h-[1.5px] bg-[#556B2F]" />
-                CSE Graduate &amp; IoT Developer
-              </p>
-              <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-[#1E201E] leading-[1.08] mb-6">
-                Crafting connected systems &amp;{" "}
-                <span className="italic text-[#556B2F]">intelligent</span>{" "}
-                hardware.
+        <section
+          id="home"
+          className="relative min-h-[calc(100vh-5rem)] overflow-hidden bg-[#030908] text-white flex flex-col justify-between"
+        >
+          {/* Full-bleed Hero Banner Background */}
+          <div className="pointer-events-none absolute inset-0">
+            <img
+              src="/hero-banner.jpg"
+              alt="Abdul Ahad"
+              className="h-full w-full object-cover object-right md:object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#030908]/90 via-[#030908]/45 to-transparent lg:from-[#030908]/75 lg:via-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#030908] to-transparent" />
+          </div>
+
+          <div className="relative z-10 mx-auto w-full max-w-7xl flex-1 flex items-center px-6 pt-12 pb-8 lg:px-12">
+            {/* Left Side */}
+            <div className="max-w-xl">
+              <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 backdrop-blur-md">
+                <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#20E878] shadow-[0_0_15px_#20E878]" />
+                <span className="text-sm text-gray-200">
+                  Software Engineer • CSE Graduate
+                </span>
+              </div>
+
+              {/* Main Heading */}
+              <h1 className="text-5xl font-extrabold leading-none tracking-tight sm:text-6xl lg:text-7xl">
+                Hi, I&apos;m
+                <span className="mt-3 block text-[#20E878] drop-shadow-[0_0_20px_rgba(32,232,120,0.25)]">
+                  Abdul Ahad
+                </span>
               </h1>
-              <p className="text-[#4A4E48] text-lg sm:text-xl max-w-xl leading-relaxed mb-10">
-                I&apos;m <strong className="font-semibold text-[#1E201E]">Abdul Ahad</strong>, a Computer Science and Engineering graduate from Daffodil International University specializing in IoT, embedded systems, data analytics, and machine learning.
+
+              {/* Description */}
+              <p className="mt-6 max-w-lg text-lg leading-relaxed text-gray-300">
+                A Passionate Software Engineer, AI/ML Enthusiast and Problem
+                Solver from Bangladesh.
               </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href="#contact"
-                  className="px-7 py-3.5 bg-[#556B2F] hover:bg-[#445724] text-[#FAF9F6] text-sm font-medium rounded-full transition-colors"
-                >
-                  Get In Touch
-                </a>
+
+              {/* Buttons */}
+              <div className="mt-8 flex flex-wrap gap-4">
                 <a
                   href="#projects"
-                  className="px-7 py-3.5 bg-transparent hover:bg-[#EFECE6] text-[#1E201E] border border-[#C9C3B8] text-sm font-medium rounded-full transition-colors"
+                  className="rounded-full bg-[#20E878] px-7 py-3.5 font-semibold text-black shadow-[0_0_30px_rgba(32,232,120,0.25)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_0_40px_rgba(32,232,120,0.5)]"
                 >
-                  Explore Projects
+                  Explore My Work →
                 </a>
+
+                <a
+                  href="/abdul-ahad-cv.pdf"
+                  download
+                  className="rounded-full border border-white/15 bg-white/5 px-7 py-3.5 font-medium backdrop-blur-md transition duration-300 hover:border-[#20E878] hover:text-[#20E878]"
+                >
+                  ↓ Download CV
+                </a>
+              </div>
+
+              {/* Social Links */}
+              <div className="mt-8 flex flex-wrap gap-3">
+                {[
+                  {
+                    name: "GitHub",
+                    url: "https://github.com/nirjon3",
+                  },
+                  {
+                    name: "LinkedIn",
+                    url: "https://www.linkedin.com/in/abdul-ahad-01b71935b",
+                  },
+                  {
+                    name: "YouTube",
+                    url: "https://youtube.com/@potatobikers",
+                  },
+                ].map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-gray-300 transition duration-300 hover:border-[#20E878] hover:text-[#20E878]"
+                  >
+                    {social.name}
+                  </a>
+                ))}
               </div>
             </div>
 
-            <div className="md:col-span-5 flex justify-center md:justify-end">
-              <div className="relative w-72 sm:w-80 md:w-full max-w-sm">
-                <div className="absolute -inset-3 border border-[#D4CFC4] rounded-2xl -z-10 translate-x-2 translate-y-2" />
-                <div className="overflow-hidden rounded-2xl border border-[#E4E0D8] bg-[#EFECE6] aspect-[3/4] shadow-sm">
-                  <img
-                    src="/abdul-ahad.jpeg"
-                    alt="Abdul Ahad, formal portrait"
-                    width={781}
-                    height={1067}
-                    className="w-full h-full object-cover object-top"
-                  />
+            {/* Side Typography */}
+            <div className="ml-auto hidden text-right font-serif text-3xl italic leading-snug text-white/90 xl:block">
+              <p>Build</p>
+              <p>Innovate</p>
+              <p>Inspire</p>
+              <div className="ml-auto mt-3 h-[2px] w-24 -rotate-12 bg-[#20E878]" />
+            </div>
+          </div>
+
+          {/* Bottom Stats */}
+          <div className="relative z-20 mx-auto w-full max-w-3xl px-6 pb-8">
+            <div className="grid grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-[#071410]/85 py-5 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.4)]">
+              {[
+                { value: "3.13", label: "CGPA" },
+                { value: "7+", label: "Projects" },
+                { value: "10+", label: "Achievements" },
+              ].map((stat) => (
+                <div key={stat.label} className="text-center">
+                  <h2 className="text-2xl font-bold text-[#20E878] sm:text-3xl">
+                    {stat.value}
+                  </h2>
+                  <p className="mt-1 text-xs text-gray-400 sm:text-sm">
+                    {stat.label}
+                  </p>
                 </div>
-              </div>
+              ))}
             </div>
           </div>
         </section>

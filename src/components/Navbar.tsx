@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 
 const navLinks = [
+  { href: "#home", label: "Home", active: true },
   { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
   { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },
 ];
@@ -25,34 +26,53 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 left-0 w-full bg-[#FAF9F6]/90 backdrop-blur-md z-50 border-b border-[#E4E0D8]">
-      <div className="max-w-6xl mx-auto px-6 h-18 flex items-center justify-between">
-        <a
-          href="#"
-          className="font-serif text-2xl font-semibold tracking-tight text-[#1E201E] hover:text-[#556B2F] transition-colors"
-        >
-          Abdul Ahad<span className="text-[#556B2F]">.</span>
+    <header className="sticky top-0 left-0 w-full bg-[#030908]/90 backdrop-blur-xl z-50 border-b border-white/10">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+        {/* Left Logo */}
+        <a href="#home" className="flex items-center gap-3 group">
+          <span className="w-9 h-9 rounded-xl bg-[#20E878] text-[#030908] font-bold text-lg flex items-center justify-center shadow-[0_0_18px_rgba(32,232,120,0.4)] group-hover:scale-105 transition-transform">
+            A
+          </span>
+          <span className="text-lg font-bold tracking-tight text-white">
+            Abdul Ahad
+          </span>
         </a>
 
+        {/* Center Nav Links */}
         <nav
-          className="hidden md:flex items-center space-x-8 text-sm font-medium text-[#4A4E48]"
+          className="hidden md:flex items-center space-x-7 text-sm font-medium"
           aria-label="Main navigation"
         >
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="hover:text-[#556B2F] transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-[#556B2F] hover:after:w-full after:transition-all after:duration-200"
+              className={`relative py-2 transition-colors ${
+                link.active
+                  ? "text-[#20E878] after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-[#20E878]"
+                  : "text-gray-300 hover:text-[#20E878]"
+              }`}
             >
               {link.label}
             </a>
           ))}
         </nav>
 
+        {/* Right CTA Button */}
+        <div className="hidden md:block">
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#071410] border border-[#20E878]/50 text-sm font-semibold text-white hover:bg-[#20E878] hover:text-[#030908] transition-all shadow-[0_0_20px_rgba(32,232,120,0.12)]"
+          >
+            Let&apos;s Talk <span>→</span>
+          </a>
+        </div>
+
+        {/* Mobile Menu Button */}
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
-          className="md:hidden p-2 -mr-2 text-[#1E201E] hover:text-[#556B2F] transition-colors"
+          className="md:hidden p-2 -mr-2 text-gray-200 hover:text-[#20E878] transition-colors"
           aria-label="Toggle menu"
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
@@ -94,10 +114,10 @@ export default function Navbar() {
       {isOpen && (
         <div
           id="mobile-menu"
-          className="md:hidden bg-[#FAF9F6] border-t border-[#E4E0D8]"
+          className="md:hidden bg-[#030908]/95 backdrop-blur-xl border-t border-white/10"
         >
           <nav
-            className="max-w-6xl mx-auto px-6 py-5 flex flex-col space-y-3 text-base font-medium text-[#2E322D]"
+            className="max-w-7xl mx-auto px-6 py-4 flex flex-col space-y-2 text-sm font-medium text-gray-300"
             aria-label="Mobile navigation"
           >
             {navLinks.map((link) => (
@@ -105,11 +125,20 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="hover:text-[#556B2F] transition-colors py-1.5 border-b border-[#EFECE6] last:border-none"
+                className={`py-2 border-b border-white/5 last:border-none transition-colors ${
+                  link.active ? "text-[#20E878]" : "hover:text-[#20E878]"
+                }`}
               >
                 {link.label}
               </a>
             ))}
+            <a
+              href="#contact"
+              onClick={() => setIsOpen(false)}
+              className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#071410] border border-[#20E878]/50 text-sm font-semibold text-white"
+            >
+              Let&apos;s Talk →
+            </a>
           </nav>
         </div>
       )}
